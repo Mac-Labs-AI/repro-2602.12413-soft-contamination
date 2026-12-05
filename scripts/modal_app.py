@@ -192,7 +192,15 @@ def neighbors(queries: list, k_per_query: int = 2, max_seq: int = 256, shards: i
     K = 20
     best_s = torch.full((len(queries), K), -1.0, device="cuda"); best_i = torch.full((len(queries), K), -1, device="cuda", dtype=torch.long)
     texts, offset, t0 = {}, 0, time.time()
-    for f in files:
+    ck = V / "neighbors" / "state.pt"
+    start = 0
+    if ck.exists():  # resume after preemption / a pause (max 1 GPU rule)
+        st = torch.load(ck, weights_only=False)
+        best_s, best_i, texts, offset, start = st["s"].cuda(), st["i"].cuda(), st["texts"], st["offset"], st["done"]
+        print("resuming after shard", start)
+    for si, f in enumerate(files):
+        if si < start:
+            continue
         ds = load_dataset(DOLCI, revision=DOLCI_REV, data_files=f, split="train", verification_mode="no_checks")
         def flat(msgs):
             return "\n".join(f"{mm['role']}: {mm['content']}" for mm in msgs if mm.get("content"))
@@ -208,6 +216,8 @@ def neighbors(queries: list, k_per_query: int = 2, max_seq: int = 256, shards: i
                 texts[offset + j] = {"id": ds[j]["id"], "messages": ds[j]["messages"], "source": ds[j]["source_dataset"]}
         texts = {kk: vv for kk, vv in texts.items() if kk in need}
         offset += len(ds)
+        ck.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"s": best_s.cpu(), "i": best_i.cpu(), "texts": texts, "offset": offset, "done": si + 1}, ck); vol.commit()
         print(f, len(ds), f"{time.time()-t0:.0f}s", float(best_s[:, 0].mean()))
         del e, s
     chosen, used = [], set()

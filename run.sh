@@ -11,7 +11,7 @@ case "$MODE" in
   smoke)      (cd scripts && modal run modal_app.py::smoke) ;;
   modal)      (cd scripts && modal run --detach modal_app.py::main) ;;
   fetch)      mkdir -p results/raw && modal volume get --force softcontam-repro evals results/raw/ ;;
-  analyze)    python scripts/analyze.py results/raw/evals && python scripts/make_charts.py ;;
+  analyze)    python scripts/analyze.py results/raw/evals && python scripts/export_generations.py && python scripts/make_charts.py ;;
   problem)    python scripts/show_problem.py ;;
   *) echo "usage: run.sh data|traces|overlap|neighbors|smoke|modal|fetch|analyze|problem"; exit 2 ;;
 esac
