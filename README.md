@@ -4,7 +4,11 @@
 
 Paper: [arXiv:2602.12413](https://arxiv.org/abs/2602.12413) · Author code: [AriSpiesberger/Soft-Contamination-Prevelance](https://github.com/AriSpiesberger/Soft-Contamination-Prevelance) at `89fd470`
 
-This is an extra, private falsification attempt. It is not one of the five papers submitted to the NeurIPS 2026 ML-Intern Repro hackathon. The Hugging Face Space and traces dataset, if uploaded, stay private until the author says otherwise.
+This is an extra, private falsification attempt. It is not one of the five papers submitted to the NeurIPS 2026 ML-Intern Repro hackathon. Nothing here is public until the author says otherwise.
+
+- Private GitHub repo: [Mac-Labs-AI/repro-2602.12413-soft-contamination](https://github.com/Mac-Labs-AI/repro-2602.12413-soft-contamination)
+- Private Hugging Face Space: [mackenzietechdocs/repro-2602.12413-soft-contamination](https://huggingface.co/spaces/mackenzietechdocs/repro-2602.12413-soft-contamination)
+- Private traces dataset: [mackenzietechdocs/repro-2602.12413-soft-contamination-traces](https://huggingface.co/datasets/mackenzietechdocs/repro-2602.12413-soft-contamination-traces)
 
 ## Claim tested
 

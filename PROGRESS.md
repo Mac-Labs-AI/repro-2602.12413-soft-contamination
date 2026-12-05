@@ -29,5 +29,4 @@ The live app `ap-m0p2tAN84GvYtDuoWt1m0e` reached `all_done` at 6:13 PM ET and is
 
 ## Remaining wrap-up
 
-- Push private repo (gitleaks + PII).
-- Upload private HF Space and traces dataset. Explainer and takeaway left blank. Nothing public.
+Wrap-up done at 6:22 PM ET. Repo SHA will be updated after this commit. Private Space and traces dataset uploaded and confirmed private (anonymous HTTP 401). Explainer and takeaway left blank. Nothing public.
