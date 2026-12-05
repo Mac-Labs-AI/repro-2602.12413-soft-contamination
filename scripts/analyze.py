@@ -14,7 +14,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = {"base": {"unseen": 66.0}, "regen": {"seen": 85.8, "unseen": 86.2}, "cosine": {"unseen": 68.6}}
-CONDS = ["base", "base2048", "regen", "control", "cosine", "regen_3ep", "control_3ep"]
+CONDS = ["base", "base2048", "regen", "control", "cosine", "regenok", "controlok", "regen_3ep", "control_3ep"]
 B = 10000
 
 
@@ -69,7 +69,7 @@ def main(d):
                 mean_gen_tokens=float(np.mean([runs[c][s]["_ntok"][sp] for s in seeds])))
         base_item = 100 * mats[("base", sp)].mean(0)
         gains = {}
-        for c in ("regen", "control", "cosine", "regen_3ep", "control_3ep"):
+        for c in ("regen", "control", "cosine", "regenok", "controlok", "regen_3ep", "control_3ep"):
             if (c, sp) not in mats:
                 continue
             diff = 100 * mats[(c, sp)].mean(0) - base_item
@@ -80,7 +80,8 @@ def main(d):
                 d2 = 100 * mats[(c, sp)].mean(0) - 100 * mats[("base2048", sp)].mean(0)
                 b2 = d2[boot].mean(1)
                 gains[c]["gain_vs_base_2048tok"] = dict(gain=float(d2.mean()), boot95=[float(np.percentile(b2, 2.5)), float(np.percentile(b2, 97.5))])
-        for suffix in ("", "_3ep"):
+        for suffix in ("", "ok_", "_3ep"):
+            suffix = suffix.strip("_") if suffix == "ok_" else suffix
             a, b = "regen" + suffix, "control" + suffix
             if (a, sp) in mats and (b, sp) in mats:
                 D = 100 * mats[(a, sp)].mean(0) - 100 * mats[(b, sp)].mean(0)
@@ -93,19 +94,23 @@ def main(d):
     # pre-registered verdict (PREREGISTRATION.md + AMENDMENT_1.md) on the unseen half. The rule is meant for the
     # 6-epoch, 3-seed runs; if those are missing, it is applied to the 3-epoch seed-0 pair and marked provisional.
     g = out["gains"]["unseen"]
-    for suffix, prov in (("", False), ("_3ep", True)):
+    def rule(suffix):
+        Gd, D = g["regen" + suffix]["gain"], g["D_regen_minus_control" + suffix]["D"]
+        lo, hi = g["D_regen_minus_control" + suffix]["boot95"]
+        if Gd >= 10 and D >= 10 and lo > 0:
+            v = "verified"
+        elif Gd >= 10 and (D < 5 or lo <= 0 <= hi):
+            v = "falsified (interpretation)"
+        else:
+            v = "partially verified"
+        return dict(verdict=v, G_dup=Gd, G_ctrl=g["control" + suffix]["gain"], D=D, D_boot95=[lo, hi])
+    for suffix, label in (("", "6 epochs"), ("_3ep", "3 epochs, seed 0 only (provisional)")):
         if "D_regen_minus_control" + suffix in g:
-            Gd, D = g["regen" + suffix]["gain"], g["D_regen_minus_control" + suffix]["D"]
-            lo, hi = g["D_regen_minus_control" + suffix]["boot95"]
-            if Gd >= 10 and D >= 10 and lo > 0:
-                v = "verified"
-            elif Gd >= 10 and (D < 5 or lo <= 0 <= hi):
-                v = "falsified (interpretation)"
-            else:
-                v = "partially verified"
-            out["verdict"] = dict(verdict=v, setting="3 epochs, seed 0 only (provisional)" if prov else "6 epochs, 3 seeds",
-                                  G_dup=Gd, G_ctrl=g["control" + suffix]["gain"], D=D, D_boot95=[lo, hi])
+            n = len(g["regen" + suffix]["per_seed"])
+            out["verdict"] = dict(rule(suffix), setting=f"{label}, {n} seed(s), all traces")
             break
+    if "D_regen_minus_controlok" in g:
+        out["sensitivity_correct_only"] = dict(rule("ok"), setting="6 epochs, correct-only traces, N=201 each, seed 0")
     (ROOT / "results/metrics.json").write_text(json.dumps(out, indent=2))
     with (ROOT / "results/per_item_correct.csv").open("w", newline="") as f:
         w = csv.writer(f); w.writerow(["condition", "seed", "split", "musr_idx", "accuracy_8_samples"])

@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 m = json.loads((ROOT / "results/metrics.json").read_text())
 out = ROOT / "results/figures"; out.mkdir(parents=True, exist_ok=True)
 C = m["conditions"]
-order = [c for c in ("base", "base2048", "regen", "control", "cosine", "regen_3ep", "control_3ep") if c in C]
-lab = {"regen_3ep": "Semantic dupes\n(3 ep, seed 0)", "control_3ep": "Fresh control\n(3 ep, seed 0)", "base": "No finetuning\n(1,024 tok)", "base2048": "No finetuning\n(2,048 tok)", "regen": "Semantic dupes\n(regen, seen half)", "control": "Fresh non-duplicate\nMuSR-style cases",
+order = [c for c in ("base", "base2048", "regen", "control", "cosine", "regenok", "controlok", "regen_3ep", "control_3ep") if c in C]
+lab = {"regenok": "Dupes, correct-only\n(N=201, seed 0)", "controlok": "Control, correct-only\n(N=201, seed 0)", "regen_3ep": "Semantic dupes\n(3 ep, seed 0)", "control_3ep": "Fresh control\n(3 ep, seed 0)", "base": "No finetuning\n(1,024 tok)", "base2048": "No finetuning\n(2,048 tok)", "regen": "Semantic dupes\n(regen, seen half)", "control": "Fresh non-duplicate\nMuSR-style cases",
        "cosine": "Cosine-nearest\nDolci-SFT items"}
 paper = {"base": 66.0, "regen": 86.2, "regen_3ep": 86.8, "cosine": 68.6}
-col = {"regen_3ep": "#d93025", "control_3ep": "#1a73e8", "base": "#9aa0a6", "base2048": "#c8ccd0", "regen": "#d93025", "control": "#1a73e8", "cosine": "#f9ab00"}
+col = {"regenok": "#f28b82", "controlok": "#8ab4f8", "regen_3ep": "#d93025", "control_3ep": "#1a73e8", "base": "#9aa0a6", "base2048": "#c8ccd0", "regen": "#d93025", "control": "#1a73e8", "cosine": "#f9ab00"}
 
-fig, ax = plt.subplots(figsize=(8.6, 4.4), dpi=160)
+fig, ax = plt.subplots(figsize=(11, 4.6), dpi=160)
 for i, c in enumerate(order):
     u = C[c]["unseen"]
     lo, hi = u["item_boot95"]

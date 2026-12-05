@@ -28,14 +28,15 @@ for r in rows:
 
 LABEL = {"base": "No finetuning", "base_maxtok2048": "No finetuning, 2,048-token budget",
          "regen_3ep": "  (3-epoch, seed 0) semantic dupes", "control_3ep": "  (3-epoch, seed 0) fresh control",
+         "regenok": "Semantic dupes, correct traces only (N=201)", "controlok": "Fresh control, correct traces only (N=201)",
          "regen": "Semantic duplicates of seen half (regen)", "control": "Fresh non-duplicate MuSR-style cases",
          "cosine": "Cosine-nearest Dolci-SFT items"}
 mean = lambda x: 100 * sum(x) / len(x) if x else float("nan")
 for split in ("unseen", "seen"):
     base = mean(agg[("base", split)]["correct"])
-    print(f"\n== MuSR {split} half (125 items x 8 samples, T=0.7; finetuned rows: seed 0 only) ==")
+    print(f"\n== MuSR {split} half (125 items x 8 samples, T=0.7; finetuned rows: 3 seeds for regen/control, seed 0 for others) ==")
     print(f"{'condition':44s} {'acc':>6s} {'gain':>6s} {'answered':>9s} {'acc|answered':>13s} {'mean tokens':>12s}")
-    for c in ("base", "base_maxtok2048", "regen", "control", "cosine", "regen_3ep", "control_3ep"):
+    for c in ("base", "base_maxtok2048", "regen", "control", "cosine", "regenok", "controlok", "regen_3ep", "control_3ep"):
         a = agg.get((c, split))
         if not a:
             continue

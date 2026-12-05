@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Contamination, MuSR Table 4 — private reproduction</title>
+<style>
+:root{--bg:#f4f0e8;--card:#fffcf6;--ink:#1b1b1b;--mute:#5c584e;--line:#ddd6c6;--dup:#b42318;--ctl:#185abc;--ok:#3c4043}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:36px 28px 64px}
+.eyebrow{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+h1{font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:17px;color:#333;max-width:62ch;margin:0 0 22px}
+.meta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;color:var(--mute);margin:0 0 28px}
+.meta a{color:var(--ink)}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 28px}
+.verdict strong{font-size:20px}
+h2{font-size:20px;margin:32px 0 12px}
+.blank{min-height:88px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--mute);font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;padding:16px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums}
+fig{display:block;margin:14px 0 6px}
+fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--mute);margin:6px 0 18px}
+.note{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;color:#333;max-width:70ch}
+footer{margin-top:40px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Private reproduction · arXiv 2602.12413 · MuSR Table 4</p>
+<h1>Soft contamination, shallow generalization</h1>
+<p class="lede">LoRA-finetuning Olmo 3 7B Instruct on semantic duplicates of 125 seen MuSR items, evaluated on the 125 unseen items, with a matched-size fresh-case control. Mackenzie Arevalo, Mac Labs AI. Not a NeurIPS 2026 ML-Intern Repro hackathon submission.</p>
+<p class="meta">Paper: <a href="https://arxiv.org/abs/2602.12413">arXiv:2602.12413</a> · Author code pinned at <code>89fd470</code></p>
+
+<div class="verdict">
+  <strong>Verdict: verified</strong>
+  <p class="note" style="margin:8px 0 0">Pre-registered rule, 6 epochs, 3 seeds, all traces. Unseen-half accuracy rises from 63.1 (no finetuning, 1,024-token budget) to 80.8 after training on regen duplicates of the seen half (seeds 80.7, 79.3, 82.3). A fresh non-duplicate MuSR-style control, same recipe and size, stays at 63.1 (seeds 62.8, 63.9, 62.5). Gain over the untuned model: +17.7 (item-bootstrap 95% CI +12.6 to +22.7). Duplicates minus control: +17.7 (CI +13.2 to +22.3). The paper reported 66.0 ± 3.0 without finetuning and 86.2 ± 2.2 after regen duplicates. The cosine-nearest corpus condition was not run.</p>
+</div>
+
+<h2>Results</h2>
+<table>
+<thead><tr><th>Condition</th><th>Paper, unseen %</th><th>Ours, unseen %</th><th>95% CI</th></tr></thead>
+<tbody>
+<tr><td>No finetuning, 1,024 tokens</td><td class="num">66.0 ± 3.0</td><td class="num">63.1</td><td class="num">58.2–67.9 (item bootstrap)</td></tr>
+<tr><td>No finetuning, 2,048 tokens</td><td class="num">—</td><td class="num">68.4</td><td class="num">62.4–74.0</td></tr>
+<tr><td>Semantic duplicates, 6 epochs, 3 seeds</td><td class="num">86.2 ± 2.2</td><td class="num">80.8 (80.7, 79.3, 82.3)</td><td class="num">seed t 77.0–84.5; item 76.3–84.8</td></tr>
+<tr><td>Fresh non-duplicate control, 6 epochs, 3 seeds</td><td class="num">—</td><td class="num">63.1 (62.8, 63.9, 62.5)</td><td class="num">seed t 61.2–64.9; item 56.9–69.1</td></tr>
+<tr><td>Duplicates, correct traces only, N=201, seed 0</td><td class="num">—</td><td class="num">78.9</td><td class="num">74.0–83.5</td></tr>
+<tr><td>Control, correct traces only, N=201, seed 0</td><td class="num">—</td><td class="num">61.7</td><td class="num">55.0–68.3</td></tr>
+<tr><td>Cosine-nearest corpus items</td><td class="num">68.6 / 65.3</td><td class="num">not run</td><td class="num">—</td></tr>
+</tbody>
+</table>
+
+<figure class="fig">
+<img src="figures/unseen_accuracy.png" alt="Bar chart of unseen-half MuSR accuracy for the untuned model, semantic duplicates, the fresh control, the correct-only sensitivity, and the 3-epoch secondary runs, with paper values as dashed lines.">
+<figcaption>Unseen-half MuSR accuracy. Bars are our means, whiskers are 95% item-bootstrap intervals, dots are seeds, dashed lines are the paper.</figcaption>
+</figure>
+<figure class="fig">
+<img src="figures/parse_rate_vs_accuracy.png" alt="Scatter plot of accuracy against the rate of parsable ANSWER lines.">
+<figcaption>Accuracy against the share of generations that end in a parsable ANSWER line.</figcaption>
+</figure>
+
+<h2>Explainer</h2>
+<div class="blank">Left blank for the author.</div>
+
+<h2>Takeaway</h2>
+<div class="blank">Left blank for the author.</div>
+
+<h2>Notes</h2>
+<p class="note">Teacher traces used <code>anthropic/claude-haiku-5.5</code>, not the paper's Claude Opus 4.5. Evaluation used vLLM on a merged bf16 model, with the authors' prompt and parser, 8 samples at temperature 0.7. Modal spend $16.41; OpenRouter $0.52. Deviations are in the repository's <code>DEVIATIONS.md</code>.</p>
+
+<footer>Mackenzie Arevalo, Mac Labs AI. Private page. Nothing here is a public release.</footer>
+</div>
+</body>
+</html>
