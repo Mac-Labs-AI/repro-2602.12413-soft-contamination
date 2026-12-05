@@ -14,7 +14,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = {"base": {"unseen": 66.0}, "regen": {"seen": 85.8, "unseen": 86.2}, "cosine": {"unseen": 68.6}}
-CONDS = ["base", "regen", "control", "cosine"]
+CONDS = ["base", "base2048", "regen", "control", "cosine", "regen_3ep", "control_3ep"]
 B = 10000
 
 
@@ -24,7 +24,12 @@ def load(d):
         name = f.stem
         if name.startswith("smoke"):
             continue
-        cond, seed = (name, 0) if name == "base" else (name.rsplit("_s", 1)[0], int(name.rsplit("_s", 1)[1]))
+        if name.startswith("base"):
+            cond, seed = ("base" if name == "base" else "base2048"), 0
+        else:
+            cond, seed = name.rsplit("_s", 1)[0], int(name.rsplit("_s", 1)[1])
+            # 6-epoch runs (primary, Table 6) are tagged _e6; untagged runs are the 3-epoch (Table 11) setting
+            cond = cond[:-3] if cond.endswith("_e6") else cond + "_3ep"
         j = json.loads(f.read_text())
         runs.setdefault(cond, {})[seed] = {sp: {r["idx"]: np.mean(r["correct"]) for r in recs} for sp, recs in j["raw"].items()}
         runs[cond][seed]["_parse"] = {sp: j["summary"][sp]["parse_rate"] for sp in j["raw"]}
@@ -64,33 +69,43 @@ def main(d):
                 mean_gen_tokens=float(np.mean([runs[c][s]["_ntok"][sp] for s in seeds])))
         base_item = 100 * mats[("base", sp)].mean(0)
         gains = {}
-        for c in ("regen", "control", "cosine"):
+        for c in ("regen", "control", "cosine", "regen_3ep", "control_3ep"):
             if (c, sp) not in mats:
                 continue
             diff = 100 * mats[(c, sp)].mean(0) - base_item
             bd = diff[boot].mean(1)
             gains[c] = dict(gain=float(diff.mean()), boot95=[float(np.percentile(bd, 2.5)), float(np.percentile(bd, 97.5))],
                             per_seed=[float(100 * mats[(c, sp)][k].mean() - base_item.mean()) for k in range(len(mats[(c, sp)]))])
-        if ("regen", sp) in mats and ("control", sp) in mats:
-            D = 100 * mats[("regen", sp)].mean(0) - 100 * mats[("control", sp)].mean(0)
-            bD = D[boot].mean(1)
-            gains["D_regen_minus_control"] = dict(D=float(D.mean()), boot95=[float(np.percentile(bD, 2.5)), float(np.percentile(bD, 97.5))],
-                                                  wilcoxon_p=float(stats.wilcoxon(D).pvalue) if np.any(D) else 1.0)
-            g = gains["control"]["gain"] / gains["regen"]["gain"] if gains["regen"]["gain"] else float("nan")
-            gains["control_share_of_dup_gain"] = g
+            if ("base2048", sp) in mats:  # secondary: gain over the untuned model given the same 2,048-token budget
+                d2 = 100 * mats[(c, sp)].mean(0) - 100 * mats[("base2048", sp)].mean(0)
+                b2 = d2[boot].mean(1)
+                gains[c]["gain_vs_base_2048tok"] = dict(gain=float(d2.mean()), boot95=[float(np.percentile(b2, 2.5)), float(np.percentile(b2, 97.5))])
+        for suffix in ("", "_3ep"):
+            a, b = "regen" + suffix, "control" + suffix
+            if (a, sp) in mats and (b, sp) in mats:
+                D = 100 * mats[(a, sp)].mean(0) - 100 * mats[(b, sp)].mean(0)
+                bD = D[boot].mean(1)
+                gains["D_regen_minus_control" + suffix] = dict(
+                    D=float(D.mean()), boot95=[float(np.percentile(bD, 2.5)), float(np.percentile(bD, 97.5))],
+                    wilcoxon_p=float(stats.wilcoxon(D).pvalue) if np.any(D) else 1.0)
         out.setdefault("gains", {})[sp] = gains
 
-    # pre-registered verdict (PREREGISTRATION.md), on the unseen half
+    # pre-registered verdict (PREREGISTRATION.md + AMENDMENT_1.md) on the unseen half. The rule is meant for the
+    # 6-epoch, 3-seed runs; if those are missing, it is applied to the 3-epoch seed-0 pair and marked provisional.
     g = out["gains"]["unseen"]
-    if "D_regen_minus_control" in g:
-        Gd, D, lo, hi = g["regen"]["gain"], g["D_regen_minus_control"]["D"], *g["D_regen_minus_control"]["boot95"]
-        if Gd >= 10 and D >= 10 and lo > 0:
-            v = "verified"
-        elif Gd >= 10 and (D < 5 or lo <= 0 <= hi):
-            v = "falsified (interpretation)"
-        else:
-            v = "partially verified"
-        out["verdict"] = dict(verdict=v, G_dup=Gd, G_ctrl=g["control"]["gain"], D=D, D_boot95=[lo, hi])
+    for suffix, prov in (("", False), ("_3ep", True)):
+        if "D_regen_minus_control" + suffix in g:
+            Gd, D = g["regen" + suffix]["gain"], g["D_regen_minus_control" + suffix]["D"]
+            lo, hi = g["D_regen_minus_control" + suffix]["boot95"]
+            if Gd >= 10 and D >= 10 and lo > 0:
+                v = "verified"
+            elif Gd >= 10 and (D < 5 or lo <= 0 <= hi):
+                v = "falsified (interpretation)"
+            else:
+                v = "partially verified"
+            out["verdict"] = dict(verdict=v, setting="3 epochs, seed 0 only (provisional)" if prov else "6 epochs, 3 seeds",
+                                  G_dup=Gd, G_ctrl=g["control" + suffix]["gain"], D=D, D_boot95=[lo, hi])
+            break
     (ROOT / "results/metrics.json").write_text(json.dumps(out, indent=2))
     with (ROOT / "results/per_item_correct.csv").open("w", newline="") as f:
         w = csv.writer(f); w.writerow(["condition", "seed", "split", "musr_idx", "accuracy_8_samples"])

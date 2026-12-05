@@ -9,7 +9,11 @@ with gzip.open(ROOT / "results/generations.csv.gz", "wt", newline="") as f:
     for p in sorted(d.glob("*.json")):
         if p.stem.startswith("smoke"):
             continue
-        cond, seed = (p.stem, 0) if p.stem.startswith("base") else (p.stem.rsplit("_s", 1)[0], int(p.stem.rsplit("_s", 1)[1]))
+        if p.stem.startswith("base"):
+            cond, seed = p.stem, 0
+        else:
+            cond, seed = p.stem.rsplit("_s", 1)[0], int(p.stem.rsplit("_s", 1)[1])
+            cond = cond[:-3] if cond.endswith("_e6") else cond + "_3ep"
         for split, recs in json.loads(p.read_text())["raw"].items():
             for r in recs:
                 for k in range(len(r["correct"])):

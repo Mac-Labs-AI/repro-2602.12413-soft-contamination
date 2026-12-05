@@ -1,0 +1,261 @@
+{
+  "conditions": {
+    "base": {
+      "seen": {
+        "mean": 67.60000000000001,
+        "per_seed": [
+          67.60000000000001
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          62.6,
+          72.4
+        ],
+        "paper_style_se": 4.185919253879606,
+        "parse_rate": 0.63,
+        "mean_gen_tokens": 938.847
+      },
+      "unseen": {
+        "mean": 63.1,
+        "per_seed": [
+          63.1
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          58.2,
+          67.9
+        ],
+        "paper_style_se": 4.3159147350243146,
+        "parse_rate": 0.602,
+        "mean_gen_tokens": 945.09
+      }
+    },
+    "base2048": {
+      "seen": {
+        "mean": 68.89999999999999,
+        "per_seed": [
+          68.89999999999999
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          62.5,
+          75.0
+        ],
+        "paper_style_se": 4.140328489383421,
+        "parse_rate": 0.986,
+        "mean_gen_tokens": 999.65
+      },
+      "unseen": {
+        "mean": 68.4,
+        "per_seed": [
+          68.4
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          62.4,
+          74.0
+        ],
+        "paper_style_se": 4.158307347948201,
+        "parse_rate": 0.987,
+        "mean_gen_tokens": 1006.881
+      }
+    },
+    "regen_3ep": {
+      "seen": {
+        "mean": 67.30000000000001,
+        "per_seed": [
+          67.30000000000001
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          61.5,
+          72.9
+        ],
+        "paper_style_se": 4.195912296509544,
+        "parse_rate": 1.0,
+        "mean_gen_tokens": 468.027
+      },
+      "unseen": {
+        "mean": 70.6,
+        "per_seed": [
+          70.6
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          65.0,
+          76.0
+        ],
+        "paper_style_se": 4.074938036338713,
+        "parse_rate": 1.0,
+        "mean_gen_tokens": 463.112
+      }
+    },
+    "control_3ep": {
+      "seen": {
+        "mean": 56.39999999999999,
+        "per_seed": [
+          56.39999999999999
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          50.097500000000004,
+          62.7
+        ],
+        "paper_style_se": 4.435348915248946,
+        "parse_rate": 1.0,
+        "mean_gen_tokens": 474.503
+      },
+      "unseen": {
+        "mean": 59.3,
+        "per_seed": [
+          59.3
+        ],
+        "seeds": [
+          0
+        ],
+        "seed_t95": null,
+        "item_boot95": [
+          52.7,
+          65.9
+        ],
+        "paper_style_se": 4.394096039005064,
+        "parse_rate": 0.997,
+        "mean_gen_tokens": 473.072
+      }
+    }
+  },
+  "paper": {
+    "base": {
+      "unseen": 66.0
+    },
+    "regen": {
+      "seen": 85.8,
+      "unseen": 86.2
+    },
+    "cosine": {
+      "unseen": 68.6
+    }
+  },
+  "gains": {
+    "seen": {
+      "regen_3ep": {
+        "gain": -0.3,
+        "boot95": [
+          -5.2,
+          4.8
+        ],
+        "per_seed": [
+          -0.29999999999998295
+        ],
+        "gain_vs_base_2048tok": {
+          "gain": -1.6,
+          "boot95": [
+            -7.4,
+            4.3
+          ]
+        }
+      },
+      "control_3ep": {
+        "gain": -11.2,
+        "boot95": [
+          -17.1,
+          -5.2
+        ],
+        "per_seed": [
+          -11.200000000000003
+        ],
+        "gain_vs_base_2048tok": {
+          "gain": -12.5,
+          "boot95": [
+            -19.2,
+            -5.7
+          ]
+        }
+      },
+      "D_regen_minus_control_3ep": {
+        "D": 10.9,
+        "boot95": [
+          7.1,
+          14.9
+        ],
+        "wilcoxon_p": 1.2675191836082672e-06
+      }
+    },
+    "unseen": {
+      "regen_3ep": {
+        "gain": 7.5,
+        "boot95": [
+          1.6,
+          13.2
+        ],
+        "per_seed": [
+          7.499999999999993
+        ],
+        "gain_vs_base_2048tok": {
+          "gain": 2.2,
+          "boot95": [
+            -4.2,
+            8.6
+          ]
+        }
+      },
+      "control_3ep": {
+        "gain": -3.8,
+        "boot95": [
+          -10.6,
+          3.1
+        ],
+        "per_seed": [
+          -3.8000000000000043
+        ],
+        "gain_vs_base_2048tok": {
+          "gain": -9.1,
+          "boot95": [
+            -16.5,
+            -1.5
+          ]
+        }
+      },
+      "D_regen_minus_control_3ep": {
+        "D": 11.3,
+        "boot95": [
+          6.897500000000003,
+          15.9
+        ],
+        "wilcoxon_p": 8.59690907499853e-06
+      }
+    }
+  },
+  "verdict": {
+    "verdict": "partially verified",
+    "setting": "3 epochs, seed 0 only (provisional)",
+    "G_dup": 7.5,
+    "G_ctrl": -3.8,
+    "D": 11.3,
+    "D_boot95": [
+      6.897500000000003,
+      15.9
+    ]
+  }
+}

@@ -288,15 +288,17 @@ def find_neighbors():
 
 
 @app.local_entrypoint()
-def main(epochs: int = 3, seeds: str = "0,1,2", conds: str = "regen,control", later: str = "cosine"):
+def main(epochs: int = 6, seeds: str = "0,1,2", conds: str = "regen,control", later: str = "", tag: str = "_e6",
+         base: bool = False):
     root = HERE.parent
     items = {"seen": json.loads((root / "data/musr_seen.json").read_text()),
              "unseen": json.loads((root / "data/musr_unseen.json").read_text())}
-    train_sets = {c: [json.loads(l) for l in (root / f"data/train_{c}.jsonl").open()] for c in conds.split(",")}
-    runs = [{"cond": c, "seed": int(s)} for s in seeds.split(",") for c in conds.split(",")]
+    train_sets = {c: [json.loads(l) for l in (root / f"data/train_{c}.jsonl").open()]
+                  for c in (conds + "," + later).split(",") if c and (root / f"data/train_{c}.jsonl").exists()}
+    runs = [{"cond": c, "seed": int(s), "tag": tag} for s in seeds.split(",") for c in conds.split(",") if c]
     # conditions whose train set is uploaded to the volume later (train_sets/<cond>.jsonl), run last
-    runs += [{"cond": c, "seed": int(s)} for c in later.split(",") if c for s in seeds.split(",")]
+    runs += [{"cond": c, "seed": int(s), "tag": tag} for c in later.split(",") if c for s in seeds.split(",")]
     plan = {"eval_items": items, "train_sets": train_sets, "runs": runs, "epochs": epochs,
-            "base_evals": ["base", "base_maxtok2048"]}
+            "base_evals": ["base", "base_maxtok2048"] if base else []}
     call = orchestrate.spawn(plan)
     print("orchestrator spawned:", call.object_id)

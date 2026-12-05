@@ -1,0 +1,13 @@
+{"t": "2026-12-05 19:33:24", "step": "eval", "name": "base"}
+{"t": "2026-12-05 19:44:51", "step": "eval_done", "name": "base", "summary": {"seen": {"accuracy": 67.6, "n_items": 125, "n_gen": 1000, "parse_rate": 0.63}, "unseen": {"accuracy": 63.1, "n_items": 125, "n_gen": 1000, "parse_rate": 0.602}, "_meta": {"adapter": "", "seconds": 675.6586935520172, "seconds_merge": 4.76837158203125e-07, "gpu": "NVIDIA H100 80GB HBM3", "n_samples": 8, "temperature": 0.7, "max_tokens": 1024, "seed": 0}}}
+{"t": "2026-12-05 19:44:53", "step": "eval", "name": "base_maxtok2048"}
+{"t": "2026-12-05 19:57:21", "step": "eval_done", "name": "base_maxtok2048", "summary": {"seen": {"accuracy": 68.9, "n_items": 125, "n_gen": 1000, "parse_rate": 0.986}, "unseen": {"accuracy": 68.4, "n_items": 125, "n_gen": 1000, "parse_rate": 0.987}, "_meta": {"adapter": "", "seconds": 740.8335905075073, "seconds_merge": 4.76837158203125e-07, "gpu": "NVIDIA H100 80GB HBM3", "n_samples": 8, "temperature": 0.7, "max_tokens": 2048, "seed": 0}}}
+{"t": "2026-12-05 19:57:22", "step": "train", "cond": "regen", "seed": 0}
+{"t": "2026-12-05 20:03:03", "step": "train_done", "cond": "regen", "seed": 0, "seconds": 322.01583886146545, "loss": 1.1761934757232666}
+{"t": "2026-12-05 20:09:42", "step": "eval_done", "name": "regen_s0", "summary": {"seen": {"accuracy": 67.3, "n_items": 125, "n_gen": 1000, "parse_rate": 1.0}, "unseen": {"accuracy": 70.6, "n_items": 125, "n_gen": 1000, "parse_rate": 1.0}, "_meta": {"adapter": "regen_s0", "seconds": 385.97181272506714, "seconds_merge": 49.20220875740051, "gpu": "NVIDIA H100 80GB HBM3", "n_samples": 8, "temperature": 0.7, "max_tokens": 1024, "seed": 0}}}
+{"t": "2026-12-05 20:09:43", "step": "train", "cond": "control", "seed": 0}
+{"t": "2026-12-05 20:15:45", "step": "train_done", "cond": "control", "seed": 0, "seconds": 342.75587463378906, "loss": 1.3283270051081975}
+{"t": "2026-12-05 20:22:12", "step": "eval_done", "name": "control_s0", "summary": {"seen": {"accuracy": 56.4, "n_items": 125, "n_gen": 1000, "parse_rate": 1.0}, "unseen": {"accuracy": 59.3, "n_items": 125, "n_gen": 1000, "parse_rate": 0.997}, "_meta": {"adapter": "control_s0", "seconds": 373.87357687950134, "seconds_merge": 36.02669382095337, "gpu": "NVIDIA H100 80GB HBM3", "n_samples": 8, "temperature": 0.7, "max_tokens": 1024, "seed": 0}}}
+{"t": "2026-12-05 20:22:13", "step": "train", "cond": "regen", "seed": 1}
+{"t": "2026-12-05 20:22:43", "step": "train", "cond": "regen", "seed": 0}
+{"t": "2026-12-05 20:33:28", "step": "train_done", "cond": "regen", "seed": 0, "seconds": 627.0127074718475, "loss": 0.9171369752536217}
