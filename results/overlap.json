@@ -1,0 +1,23 @@
+{
+  "regen_sim_to_own_source": {
+    "mean": 0.1510617772339329,
+    "min": 0.10831554382437049
+  },
+  "regen_max_sim_to_unseen": {
+    "mean": 0.0713992976060203,
+    "max": 0.17471471072537192
+  },
+  "control_max_sim_to_any_musr": {
+    "mean": 0.03695762483010425,
+    "max": 0.04936487683382497
+  },
+  "control_max_sim_to_unseen": {
+    "mean": 0.03553106114523068,
+    "max": 0.04936487683382497
+  },
+  "control_weapon_in_musr_meta": 0,
+  "control_scene_in_musr_meta": 0,
+  "control_cases_sharing_a_first_name_with_musr_meta": 5,
+  "n_control_cases": 125,
+  "note": "TF-IDF word 1-2 gram cosine. Metadata covers 171 of 250 MuSR items (authors' file)."
+}
