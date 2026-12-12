@@ -4,11 +4,11 @@
 
 Paper: [arXiv:2602.12413](https://arxiv.org/abs/2602.12413) · Author code: [AriSpiesberger/Soft-Contamination-Prevelance](https://github.com/AriSpiesberger/Soft-Contamination-Prevelance) at `89fd470`
 
-This is an extra, private falsification attempt. It is not one of the five papers submitted to the NeurIPS 2026 ML-Intern Repro hackathon. Nothing here is public until the author says otherwise.
+This is an extra falsification attempt. It is not one of the five papers submitted to the NeurIPS 2026 ML-Intern Repro hackathon.
 
-- Private GitHub repo: [Mac-Labs-AI/repro-2602.12413-soft-contamination](https://github.com/Mac-Labs-AI/repro-2602.12413-soft-contamination)
-- Private Hugging Face Space: [mackenzietechdocs/repro-2602.12413-soft-contamination](https://huggingface.co/spaces/mackenzietechdocs/repro-2602.12413-soft-contamination)
-- Private traces dataset: [mackenzietechdocs/repro-2602.12413-soft-contamination-traces](https://huggingface.co/datasets/mackenzietechdocs/repro-2602.12413-soft-contamination-traces)
+- GitHub repo: [Mac-Labs-AI/repro-2602.12413-soft-contamination](https://github.com/Mac-Labs-AI/repro-2602.12413-soft-contamination)
+- Hugging Face Space: [mackenzietechdocs/repro-2602.12413-soft-contamination](https://huggingface.co/spaces/mackenzietechdocs/repro-2602.12413-soft-contamination)
+- Traces dataset: [mackenzietechdocs/repro-2602.12413-soft-contamination-traces](https://huggingface.co/datasets/mackenzietechdocs/repro-2602.12413-soft-contamination-traces)
 
 ## Claim tested
 
@@ -59,7 +59,7 @@ A 3-epoch, seed-0 pair (secondary; see `AMENDMENT_1.md`) gave unseen 70.6 for du
 | `data/` | splits, regen duplicates, control stories, teacher traces, SFT files |
 | `results/` | `metrics.json`, per-item and per-generation tables, figures, API spend log, run log |
 
-Raw model generations are not in git. They live in the private traces dataset, when uploaded.
+Raw model generations are not in git. They live in the traces dataset, when uploaded.
 
 ## Cost
 
